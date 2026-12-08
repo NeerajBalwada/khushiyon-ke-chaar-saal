@@ -1,9 +1,11 @@
 
+
 name: Deploy React Website
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -17,10 +19,8 @@ concurrency:
 
 jobs:
   build:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,7 +44,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+          name: website-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy
-        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: website-${{ github.run_id }}-${{ github.run_attempt }}
