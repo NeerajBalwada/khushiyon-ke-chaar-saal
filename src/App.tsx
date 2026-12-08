@@ -12,7 +12,7 @@ import BackgroundMusic from "./components/BackgroundMusic";
 export default function App() {
   return (
     <>
-     <BackgroundMusic />
+ /*    <BackgroundMusic />
       <FallingHearts/>
       <Hero />
       <ScratchMemory />
@@ -20,7 +20,7 @@ export default function App() {
       <Timeline />
       <Gallery />
       <Letter />
-      <Reasons />
+      <Reasons />*/
       <Finale />
     </>
   );
